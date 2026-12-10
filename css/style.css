@@ -596,6 +596,43 @@ button {
   color: var(--color-text-muted);
 }
 
+/* ---------- Roadmap (앞으로 할 일) ---------- */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: roadmap;
+}
+
+.roadmap__item {
+  counter-increment: roadmap;
+}
+
+.roadmap__step::before {
+  content: "STEP " counter(roadmap);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.roadmap__status {
+  margin-left: auto;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+/* 지금 진행 중인 항목은 색을 채워 구분한다 */
+.roadmap__status--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
 /* 로딩 / 에러 / 빈 상태 */
 .status {
   text-align: center;

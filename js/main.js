@@ -59,6 +59,7 @@ const themeIcon = document.querySelector('#theme-icon');
 const typingText = document.querySelector('#typing-text');
 const journeyFilters = document.querySelector('#journey-filters');
 const journeyList = document.querySelector('#journey-list');
+const roadmapList = document.querySelector('#roadmap-list');
 const statMissions = document.querySelector('#stat-missions');
 const statStages = document.querySelector('#stat-stages');
 const projectFilters = document.querySelector('#project-filters');
@@ -449,6 +450,28 @@ journeyFilters.addEventListener('click', (event) => {
 });
 
 /* ==========================================================
+   8-3. 앞으로 할 일 (Roadmap)
+   데이터는 js/data.js 의 ROADMAP_ITEMS 에 있다.
+   ========================================================== */
+const renderRoadmap = () => {
+  roadmapList.innerHTML = ROADMAP_ITEMS
+    .map(({ status, title, summary, tags }) => `
+      <li class="roadmap__item card">
+        <div class="card__head">
+          <span class="roadmap__step"></span>
+          <span class="roadmap__status ${status === '진행 중' ? 'roadmap__status--active' : ''}">${escapeHTML(status)}</span>
+        </div>
+        <h3 class="card__title">${escapeHTML(title)}</h3>
+        <p class="card__desc">${escapeHTML(summary)}</p>
+        <ul class="card__tags">
+          ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
+        </ul>
+      </li>
+    `)
+    .join('');
+};
+
+/* ==========================================================
    9. Contact 폼 유효성 검사
    흐름: 입력(input) / 제출(submit) → state.form 변경 → renderForm()
    보너스: Formspree로 실제 이메일 전송
@@ -573,4 +596,5 @@ handleScroll();
 startTyping();
 renderStats();
 renderJourney();
+renderRoadmap();
 fetchRepos();

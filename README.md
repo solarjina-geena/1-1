@@ -57,7 +57,7 @@ React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리는 사용하�
 
 ### 페이지 구성
 
-Hero(인사말, CTA 버튼, 숫자 요약) → About(자기소개, 프로필 이미지) → Skills(기술 스택) → Journey(학습 여정) → Projects(GitHub API 카드) → Contact(문의 폼) → Footer(저작권, 소셜 링크)
+Hero(인사말, CTA 버튼, 숫자 요약) → About(자기소개, 프로필 이미지) → Skills(기술 스택) → Journey(학습 여정) → Roadmap(앞으로 할 일) → Projects(GitHub API 카드) → Contact(문의 폼) → Footer(저작권, 소셜 링크)
 
 ### 학습 여정 (Journey)
 
@@ -107,6 +107,17 @@ AI 네이티브 과정의 미션을 4단계로 묶어 카드로 보여 줍니다
 | 빈 상태 | "표시할 프로젝트가 없습니다." |
 
 인증 없이 호출하면 시간당 60회 제한이 있습니다. 제한에 걸리면(403 응답) 에러 상태 화면이 표시됩니다.
+
+### 앞으로 할 일 (Roadmap)
+
+Final Project였던 수기 작업일보 AI 판독·LOT 추적을 바탕으로 한 확장 계획입니다. 내용은 `js/data.js`의 `ROADMAP_ITEMS`에 있습니다.
+
+| 순서 | 항목 | 상태 |
+| --- | --- | --- |
+| 1 | 작업일보 웹 입력 화면 | 진행 중 |
+| 2 | 물류 (입고·출하와 LOT 연결) | 계획 |
+| 3 | 생산설비 (설비 조건·점검 기록) | 계획 |
+| 4 | 불량 유형 이미지 뱅크 (비전 검사 기반) | 계획 |
 
 ## 상태 → 렌더링 흐름
 
