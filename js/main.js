@@ -24,14 +24,17 @@ const ALL_FILTER = '전체';
 const NO_LANGUAGE = '기타';
 
 const TYPING_PHRASES = [
-  '웹 개발을 배우고 있습니다.',
-  'HTML · CSS · JavaScript',
-  '이벤트 → 상태 → 렌더링',
+  'AI와 대화하며 만들고, 직접 확인합니다.',
+  '현장의 문제를 코드로 풀어 봅니다.',
+  '프롬프트 → Python → 대시보드 → AI 에이전트',
 ];
 
 /* ---------- 1. 상태 (화면에 무엇을 그릴지 결정하는 값) ---------- */
 const state = {
   theme: 'light',                 // 'light' 또는 'dark'
+  journey: {
+    stage: ALL_FILTER,            // 현재 선택된 학습 단계 ('전체' 또는 단계 id)
+  },
   projects: {
     status: 'loading',            // 'loading' | 'success' | 'error' | 'empty'
     repos: [],                    // GitHub에서 받아온 저장소 목록
@@ -54,6 +57,10 @@ const hamburger = document.querySelector('#hamburger');
 const themeToggle = document.querySelector('#theme-toggle');
 const themeIcon = document.querySelector('#theme-icon');
 const typingText = document.querySelector('#typing-text');
+const journeyFilters = document.querySelector('#journey-filters');
+const journeyList = document.querySelector('#journey-list');
+const statMissions = document.querySelector('#stat-missions');
+const statStages = document.querySelector('#stat-stages');
 const projectFilters = document.querySelector('#project-filters');
 const projectsStatus = document.querySelector('#projects-status');
 const projectsGrid = document.querySelector('#projects-grid');
@@ -370,6 +377,78 @@ projectsStatus.addEventListener('click', (event) => {
 });
 
 /* ==========================================================
+   8-2. 학습 여정 (Journey)
+   흐름: 단계 버튼 클릭 → state.journey.stage 변경 → renderJourney()
+   데이터는 js/data.js 의 JOURNEY_STAGES, JOURNEY_ITEMS 에 있다.
+   ========================================================== */
+
+// 미션 1개 → 카드 HTML 1개
+const createJourneyCardHTML = ({ code, period, title, summary, tags, url }) => `
+  <article class="card">
+    <div class="card__head">
+      <span class="card__code">${escapeHTML(code)}</span>
+      <span>${escapeHTML(period)}</span>
+      ${url ? '' : '<span class="card__private">비공개 저장소</span>'}
+    </div>
+    <h4 class="card__title">${escapeHTML(title)}</h4>
+    <p class="card__desc">${escapeHTML(summary)}</p>
+    <ul class="card__tags">
+      ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
+    </ul>
+    ${url ? `<a class="card__link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">저장소 보기 →</a>` : ''}
+  </article>
+`;
+
+const renderJourney = () => {
+  const { stage: selected } = state.journey;
+
+  // 1) 단계 버튼
+  const buttons = [{ id: ALL_FILTER, label: ALL_FILTER }, ...JOURNEY_STAGES];
+  journeyFilters.innerHTML = buttons
+    .map(({ id, label }) => `
+      <button type="button" class="filter-btn ${id === selected ? 'active' : ''}" data-stage="${escapeHTML(id)}">
+        ${escapeHTML(label)}
+      </button>
+    `)
+    .join('');
+
+  // 2) 선택한 단계만 남기고(filter), 단계별로 카드를 묶어 그린다(map)
+  const visibleStages = selected === ALL_FILTER
+    ? JOURNEY_STAGES
+    : JOURNEY_STAGES.filter(({ id }) => id === selected);
+
+  journeyList.innerHTML = visibleStages
+    .map(({ id, label, period }) => {
+      const items = JOURNEY_ITEMS.filter(({ stage }) => stage === id);
+      return `
+        <section class="journey-stage">
+          <h3 class="journey-stage__title">
+            ${escapeHTML(label)}
+            <span class="journey-stage__period">${escapeHTML(period)} · 미션 ${items.length}개</span>
+          </h3>
+          <div class="journey-grid">
+            ${items.map(createJourneyCardHTML).join('')}
+          </div>
+        </section>
+      `;
+    })
+    .join('');
+};
+
+// Hero의 숫자도 데이터에서 계산해 넣는다 (미션을 추가하면 자동으로 바뀐다)
+const renderStats = () => {
+  statMissions.textContent = JOURNEY_ITEMS.length;
+  statStages.textContent = JOURNEY_STAGES.length;
+};
+
+journeyFilters.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-btn');
+  if (!button) return;
+  state.journey.stage = button.dataset.stage;
+  renderJourney();
+});
+
+/* ==========================================================
    9. Contact 폼 유효성 검사
    흐름: 입력(input) / 제출(submit) → state.form 변경 → renderForm()
    보너스: Formspree로 실제 이메일 전송
@@ -492,4 +571,6 @@ contactForm.addEventListener('submit', async (event) => {
 initTheme();
 handleScroll();
 startTyping();
+renderStats();
+renderJourney();
 fetchRepos();

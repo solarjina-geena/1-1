@@ -1,7 +1,8 @@
 # 나를 소개하는 웹페이지 — 지나뷔 (Geenavee)
 
 외부 라이브러리 없이 **순수 HTML, CSS, JavaScript**만으로 만든 반응형 학습 포트폴리오입니다.
-코디세이(Codyssey) 올인원 과정 미션 과제로, "사용자 이벤트 → 상태 변경 → 화면 업데이트" 흐름을 직접 구현하는 것이 목표입니다.
+코디세이(Codyssey) AI 네이티브 과정에서 진행한 미션 15개를 단계별로 정리해 보여 줍니다.
+이 페이지 자체도 과정의 미션 과제이며, "사용자 이벤트 → 상태 변경 → 화면 업데이트" 흐름을 직접 구현하는 것이 목표입니다.
 
 - **배포 URL**: https://solarjina-geena.github.io/1-1/
 - **저장소**: https://github.com/solarjina-geena/1-1
@@ -41,6 +42,7 @@ React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리는 사용하�
 ├── css/
 │   └── style.css       스타일 (디자인, 반응형, 다크 모드)
 ├── js/
+│   ├── data.js         학습 여정 데이터 (미션 목록)
 │   └── main.js         동작 (이벤트, 상태, 렌더링, API)
 ├── images/
 │   ├── profile.svg     프로필 이미지
@@ -55,7 +57,21 @@ React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리는 사용하�
 
 ### 페이지 구성
 
-Hero(인사말, CTA 버튼) → About(자기소개, 프로필 이미지) → Skills(기술 스택) → Projects(GitHub API 카드) → Contact(문의 폼) → Footer(저작권, 소셜 링크)
+Hero(인사말, CTA 버튼, 숫자 요약) → About(자기소개, 프로필 이미지) → Skills(기술 스택) → Journey(학습 여정) → Projects(GitHub API 카드) → Contact(문의 폼) → Footer(저작권, 소셜 링크)
+
+### 학습 여정 (Journey)
+
+AI 네이티브 과정의 미션을 4단계로 묶어 카드로 보여 줍니다. 단계 버튼을 누르면 해당 단계만 표시됩니다.
+
+| 단계 | 기간 | 미션 |
+| --- | --- | --- |
+| AI 도구 활용 | 2026.07 | AI 비교·프롬프트, 회의록 요약, 광고 영상 제작, 업무 자동화 |
+| Python · API | 2026.08 – 09 | 프롬프트 관리 프로그램, 여행 추천 CLI, 브랜드 생성기(팀), 품질 데이터 대시보드 |
+| 데이터 · AI 에이전트 | 2026.10 – 12 | 시장 동향 분석, 제조 품질 AI Agent, 수기 작업일보 AI 판독·LOT 추적 |
+| 개발 기초 | 2026.11 – 12 | 개발 환경 구축, 퀴즈 게임, Mini NPU 시뮬레이터, 이 페이지 |
+
+- 미션 내용은 `js/data.js`에 데이터로 분리해 두었고, Hero의 숫자(미션 수, 단계 수)도 이 데이터에서 계산합니다.
+- 비공개 저장소의 미션은 요약만 싣고 링크는 달지 않았습니다. Projects 섹션에는 GitHub API가 돌려주는 공개 저장소만 나타납니다.
 
 ### 인터랙션과 기준값
 
@@ -101,7 +117,8 @@ Hero(인사말, CTA 버튼) → About(자기소개, 프로필 이미지) → Ski
 | 1 | 다크 모드 버튼 클릭 | `state.theme` | `renderTheme()` — 전체 색상 전환 |
 | 2 | 페이지 진입 / 다시 시도 클릭 | `state.projects.status` | `renderProjects()` — 로딩/성공/에러/빈 상태 |
 | 3 | 필터 버튼 클릭 | `state.projects.filter` | `renderProjects()` — 카드 목록 변경 |
-| 4 | 폼 입력 / 제출 | `state.form.errors`, `state.form.status` | `renderForm()` — 에러 메시지, 결과 문구 |
+| 4 | 학습 단계 버튼 클릭 | `state.journey.stage` | `renderJourney()` — 미션 카드 목록 변경 |
+| 5 | 폼 입력 / 제출 | `state.form.errors`, `state.form.status` | `renderForm()` — 에러 메시지, 결과 문구 |
 
 ## 보너스 과제
 
