@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="지나뷔(Geenavee)의 포트폴리오 - 순수 HTML, CSS, JavaScript로 만든 자기소개 웹페이지">
+  <title>지나뷔 (Geenavee) | Portfolio</title>
+
+  <!-- 외부 스타일시트 연결 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: HTML을 다 읽은 뒤에 스크립트를 실행한다 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== Header: 로고 + 네비게이션 ===== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a href="#hero" class="nav__logo">Geenavee<span class="nav__logo-dot">.</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="다크 모드로 전환">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero: 인사말 + CTA 버튼 ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">안녕하세요! 👋</p>
+        <h1 class="hero__title">저는 <span class="hero__name">지나뷔</span>입니다.</h1>
+        <p class="hero__typing">
+          <span id="typing-text"></span><span class="hero__cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="hero__buttons">
+          <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn--outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About: 자기소개 + 프로필 이미지 ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">About Me</h2>
+        <div class="about reveal">
+          <img class="about__image" src="images/profile.svg" alt="지나뷔의 프로필 일러스트 - 웃고 있는 얼굴 아이콘" width="240" height="240">
+          <div class="about__text">
+            <p>코디세이(Codyssey) 올인원 과정에서 웹 개발을 처음부터 배우고 있습니다.</p>
+            <p>이 페이지는 프레임워크나 라이브러리 없이 <strong>순수 HTML, CSS, JavaScript</strong>만으로 만들었습니다. 버튼을 누르면 화면이 어떻게 바뀌는지, 그 과정을 직접 손으로 연결해 보는 것이 목표였습니다.</p>
+            <p>작은 것부터 직접 만들어 보면서 배우는 것을 좋아합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills: 기술 스택 목록 ===== -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal">Skills</h2>
+        <ul class="skills reveal">
+          <li class="skill">
+            <h3 class="skill__name">HTML</h3>
+            <p class="skill__desc">시맨틱 태그로 문서 구조 잡기</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__name">CSS</h3>
+            <p class="skill__desc">Flexbox, Grid, 반응형 레이아웃</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__name">JavaScript</h3>
+            <p class="skill__desc">DOM 조작, 이벤트, fetch 비동기 처리</p>
+          </li>
+          <li class="skill">
+            <h3 class="skill__name">Git / GitHub</h3>
+            <p class="skill__desc">버전 관리, GitHub Pages 배포</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Projects: GitHub API 연동 ===== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">Projects</h2>
+        <p class="section__subtitle reveal">GitHub API에서 저장소 목록을 실시간으로 가져옵니다.</p>
+
+        <!-- 언어별 필터 버튼 (JavaScript가 채운다) -->
+        <div class="filters" id="project-filters" aria-label="언어별 필터"></div>
+
+        <!-- 로딩 / 에러 / 빈 상태 메시지 (JavaScript가 채운다) -->
+        <div class="status" id="projects-status" aria-live="polite"></div>
+
+        <!-- 프로젝트 카드 목록 (JavaScript가 채운다) -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact: 문의 폼 ===== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <h2 class="section__title reveal">Contact</h2>
+
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="name">이름</label>
+            <input class="form__input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="form__error" id="name-error"></p>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="email">이메일</label>
+            <input class="form__input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <p class="form__error" id="email-error"></p>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="message">메시지</label>
+            <textarea class="form__input form__textarea" id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary form__submit" id="form-submit">보내기</button>
+          <p class="form__result" id="form-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer: 저작권 + 소셜 링크 ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026 Geenavee. All rights reserved.</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/solarjina-geena" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
