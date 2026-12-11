@@ -19,6 +19,7 @@ const FORMSPREE_FORM_ID = '';
 const NAV_SCROLL_THRESHOLD = 60;    // 이만큼(px) 스크롤하면 네비게이션 배경이 바뀐다
 const SCROLL_TOP_THRESHOLD = 300;    // 이만큼(px) 스크롤하면 맨 위로 버튼이 나타난다
 const REVEAL_THRESHOLD = 0.2;        // 요소가 20% 보이면 스크롤 애니메이션 시작
+const ROADMAP_STORAGE_KEY = 'roadmapItems';   // 화면에서 고친 로드맵을 저장할 때 쓰는 이름
 const THEME_STORAGE_KEY = 'theme';   // 로컬스토리지에 저장할 때 쓰는 이름
 const ALL_FILTER = '전체';
 const NO_LANGUAGE = '기타';
@@ -35,6 +36,15 @@ const state = {
   journey: {
     stage: ALL_FILTER,            // 현재 선택된 학습 단계 ('전체' 또는 단계 id)
   },
+  roadmap: {
+    items: [],                    // 지금 화면에 보여 줄 카드 목록
+    isCustom: false,              // 이 브라우저에서 고친 적이 있는지
+    editMode: false,              // 편집 모드가 켜져 있는지
+    editingIndex: null,           // 수정 중인 카드 번호 (새로 추가할 때는 null)
+    errors: { title: '', summary: '' },
+    copyResult: '',               // '코드 복사' 버튼을 누른 뒤 보여 줄 문구
+  },
+
   projects: {
     status: 'loading',            // 'loading' | 'success' | 'error' | 'empty'
     repos: [],                    // GitHub에서 받아온 저장소 목록
@@ -60,13 +70,27 @@ const typingText = document.querySelector('#typing-text');
 const journeyFilters = document.querySelector('#journey-filters');
 const journeyList = document.querySelector('#journey-list');
 const roadmapList = document.querySelector('#roadmap-list');
+const roadmapEditToggle = document.querySelector('#roadmap-edit-toggle');
+const roadmapEditor = document.querySelector('#roadmap-editor');
+const roadmapNote = document.querySelector('#roadmap-note');
+const roadmapAdd = document.querySelector('#roadmap-add');
+const roadmapExportToggle = document.querySelector('#roadmap-export-toggle');
+const roadmapReset = document.querySelector('#roadmap-reset');
+const roadmapForm = document.querySelector('#roadmap-form');
+const roadmapFormTitle = document.querySelector('#roadmap-form-title');
+const roadmapSubmit = document.querySelector('#roadmap-submit');
+const roadmapCancel = document.querySelector('#roadmap-cancel');
+const roadmapExport = document.querySelector('#roadmap-export');
+const roadmapExportCode = document.querySelector('#roadmap-export-code');
+const roadmapCopy = document.querySelector('#roadmap-copy');
+const roadmapCopyResult = document.querySelector('#roadmap-copy-result');
 const statMissions = document.querySelector('#stat-missions');
 const statStages = document.querySelector('#stat-stages');
 const projectFilters = document.querySelector('#project-filters');
 const projectsStatus = document.querySelector('#projects-status');
 const projectsGrid = document.querySelector('#projects-grid');
 const contactForm = document.querySelector('#contact-form');
-const formInputs = document.querySelectorAll('.form__input');
+const formInputs = contactForm.querySelectorAll('.form__input');   // 문의 폼 안의 입력칸만
 const formSubmit = document.querySelector('#form-submit');
 const formResult = document.querySelector('#form-result');
 const scrollTopButton = document.querySelector('#scroll-top');
@@ -451,25 +475,270 @@ journeyFilters.addEventListener('click', (event) => {
 
 /* ==========================================================
    8-3. 앞으로 할 일 (Roadmap)
-   데이터는 js/data.js 의 ROADMAP_ITEMS 에 있다.
+   기본 카드는 js/data.js 의 ROADMAP_ITEMS 에 있다.
+   '편집 모드'에서 카드를 추가·수정·삭제하면 고친 목록 전체를 로컬스토리지에 저장한다.
+   흐름: 추가·수정·삭제 → state.roadmap 변경 → 저장 → renderRoadmap()
    ========================================================== */
-const renderRoadmap = () => {
-  roadmapList.innerHTML = ROADMAP_ITEMS
-    .map(({ status, title, summary, tags }) => `
-      <li class="roadmap__item card">
-        <div class="card__head">
-          <span class="roadmap__step"></span>
-          <span class="roadmap__status ${status === '진행 중' ? 'roadmap__status--active' : ''}">${escapeHTML(status)}</span>
-        </div>
-        <h3 class="card__title">${escapeHTML(title)}</h3>
-        <p class="card__desc">${escapeHTML(summary)}</p>
-        <ul class="card__tags">
-          ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
-        </ul>
-      </li>
-    `)
-    .join('');
+const ROADMAP_STATUSES = ['계획', '진행 중', '완료'];
+
+// 어디서 온 값이든 카드 모양으로 맞춰 준다
+const toRoadmapItem = ({ status, title, summary, tags }) => ({
+  status: ROADMAP_STATUSES.includes(status) ? status : '계획',
+  title: String(title),
+  summary: String(summary),
+  tags: Array.isArray(tags) ? tags.map(String) : [],
+});
+
+// 저장해 둔 목록을 불러온다. 없거나 값이 깨져 있으면 null 을 돌려준다.
+const loadSavedRoadmap = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ROADMAP_STORAGE_KEY));
+    if (!Array.isArray(saved)) return null;
+    return saved.filter((item) => item && item.title && item.summary).map(toRoadmapItem);
+  } catch (error) {
+    return null;
+  }
 };
+
+const saveRoadmap = () => {
+  try {
+    localStorage.setItem(ROADMAP_STORAGE_KEY, JSON.stringify(state.roadmap.items));
+  } catch (error) {
+    // 저장에 실패해도 화면에는 그대로 보인다 (새로고침하면 사라진다)
+  }
+};
+
+const clearSavedRoadmap = () => {
+  try {
+    localStorage.removeItem(ROADMAP_STORAGE_KEY);
+  } catch (error) {
+    // 지울 것이 없으면 그냥 넘어간다
+  }
+};
+
+// 지금 목록 전체를 data.js 에 붙여 넣을 수 있는 코드 글자로 바꾼다
+const createExportCode = () => {
+  const body = state.roadmap.items
+    .map(({ status, title, summary, tags }) => [
+      '  {',
+      `    status: ${JSON.stringify(status)},`,
+      `    title: ${JSON.stringify(title)},`,
+      `    summary: ${JSON.stringify(summary)},`,
+      `    tags: ${JSON.stringify(tags)},`,
+      '  },',
+    ].join('\n'))
+    .join('\n');
+
+  return `const ROADMAP_ITEMS = [\n${body}\n];`;
+};
+
+const STATUS_CLASS = {
+  '진행 중': 'roadmap__status--active',
+  '완료': 'roadmap__status--done',
+};
+
+// 카드 1개 → HTML
+const createRoadmapCardHTML = ({ status, title, summary, tags }, index) => `
+  <li class="roadmap__item card">
+    <div class="card__head">
+      <span class="roadmap__step"></span>
+      <span class="roadmap__status ${STATUS_CLASS[status] || ''}">${escapeHTML(status)}</span>
+    </div>
+    <h3 class="card__title">${escapeHTML(title)}</h3>
+    <p class="card__desc">${escapeHTML(summary)}</p>
+    <ul class="card__tags">
+      ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
+    </ul>
+    <div class="roadmap__actions">
+      <button type="button" class="roadmap__action" data-action="edit" data-index="${index}">수정</button>
+      <button type="button" class="roadmap__action roadmap__action--delete" data-action="delete" data-index="${index}">삭제</button>
+    </div>
+  </li>
+`;
+
+const renderRoadmap = () => {
+  const { items, isCustom, editMode, editingIndex, errors, copyResult } = state.roadmap;
+
+  // 1) 카드 목록
+  roadmapList.innerHTML = items.map(createRoadmapCardHTML).join('');
+
+  // 2) 편집 모드: 켜져 있을 때만 수정·삭제 버튼과 편집 도구가 보인다
+  roadmapList.classList.toggle('is-editing', editMode);
+  roadmapEditor.classList.toggle('is-open', editMode);
+  roadmapEditToggle.textContent = editMode ? '편집 모드 끄기' : '편집 모드';
+  roadmapEditToggle.setAttribute('aria-expanded', String(editMode));
+
+  roadmapNote.textContent = isCustom
+    ? '이 브라우저에서 고친 내용을 보여 주고 있습니다. 다른 방문자에게는 보이지 않으니, 모두에게 반영하려면 "내보내기"로 받은 코드를 js/data.js에 붙여 넣으세요.'
+    : '여기서 고친 내용은 이 브라우저에만 저장됩니다. 모두에게 반영하려면 "내보내기"로 받은 코드를 js/data.js에 붙여 넣으세요.';
+
+  // 3) 입력 폼: 새 카드인지, 기존 카드 수정인지에 따라 문구가 바뀐다
+  const isEditingCard = editingIndex !== null;
+  roadmapFormTitle.textContent = isEditingCard ? `STEP ${editingIndex + 1} 수정` : '카드 추가';
+  roadmapSubmit.textContent = isEditingCard ? '수정 저장' : '추가';
+
+  ['title', 'summary'].forEach((name) => {
+    const input = roadmapForm.elements[name];
+    const message = errors[name];
+    document.querySelector(`#roadmap-${name}-error`).textContent = message;
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    input.classList.toggle('invalid', Boolean(message));
+  });
+
+  // 4) 내보내기 코드와 복사 결과
+  roadmapExportCode.textContent = createExportCode();
+  roadmapCopyResult.textContent = copyResult;
+};
+
+const setRoadmapState = (changes) => {
+  state.roadmap = { ...state.roadmap, ...changes };
+  renderRoadmap();
+};
+
+// 고친 목록을 상태에 넣고 저장까지 한다
+const updateRoadmapItems = (items) => {
+  setRoadmapState({ items, isCustom: true, copyResult: '' });
+  saveRoadmap();
+};
+
+const openRoadmapForm = () => {
+  roadmapForm.classList.add('is-open');
+  roadmapForm.scrollIntoView({ block: 'center' });
+  roadmapForm.elements.title.focus();
+};
+
+const closeRoadmapForm = () => {
+  roadmapForm.classList.remove('is-open');
+  roadmapForm.reset();
+  setRoadmapState({ editingIndex: null, errors: { title: '', summary: '' } });
+};
+
+const initRoadmap = () => {
+  const saved = loadSavedRoadmap();
+  setRoadmapState({
+    items: saved || ROADMAP_ITEMS.map(toRoadmapItem),
+    isCustom: Boolean(saved),
+  });
+};
+
+// 편집 모드 켜기 / 끄기
+roadmapEditToggle.addEventListener('click', () => {
+  const editMode = !state.roadmap.editMode;
+  if (!editMode) {
+    roadmapForm.classList.remove('is-open');
+    roadmapForm.reset();
+    roadmapExport.classList.remove('is-open');
+    roadmapExportToggle.setAttribute('aria-expanded', 'false');
+  }
+  setRoadmapState({ editMode, editingIndex: null, errors: { title: '', summary: '' } });
+});
+
+// 새 카드 추가: 빈 폼을 연다
+roadmapAdd.addEventListener('click', () => {
+  roadmapForm.reset();
+  setRoadmapState({ editingIndex: null, errors: { title: '', summary: '' } });
+  openRoadmapForm();
+});
+
+roadmapCancel.addEventListener('click', closeRoadmapForm);
+
+// 카드의 수정·삭제 버튼 (이벤트 위임: 나중에 만들어진 버튼을 목록에서 대신 받는다)
+roadmapList.addEventListener('click', (event) => {
+  const button = event.target.closest('.roadmap__action');
+  if (!button) return;
+
+  const { action, index } = button.dataset;
+  const targetIndex = Number(index);
+
+  if (action === 'delete') {
+    roadmapForm.classList.remove('is-open');
+    roadmapForm.reset();
+    state.roadmap.editingIndex = null;
+    updateRoadmapItems(state.roadmap.items.filter((item, i) => i !== targetIndex));
+    return;
+  }
+
+  // 수정: 그 카드의 내용을 폼에 채워 넣는다
+  const { status, title, summary, tags } = state.roadmap.items[targetIndex];
+  const { elements } = roadmapForm;
+  elements.title.value = title;
+  elements.summary.value = summary;
+  elements.tags.value = tags.join(', ');
+  elements.status.value = status;
+  setRoadmapState({ editingIndex: targetIndex, errors: { title: '', summary: '' } });
+  openRoadmapForm();
+});
+
+// 폼 제출: 추가 또는 수정 저장
+roadmapForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const { title, summary, tags, status } = roadmapForm.elements;
+  const newItem = {
+    status: status.value,
+    title: title.value.trim(),
+    summary: summary.value.trim(),
+    // "가, 나, 다" → ['가', '나', '다'] (빈 칸은 버린다)
+    tags: tags.value.split(',').map((tag) => tag.trim()).filter((tag) => tag !== ''),
+  };
+
+  const errors = {
+    title: newItem.title ? '' : '제목을 입력해 주세요.',
+    summary: newItem.summary ? '' : '설명을 입력해 주세요.',
+  };
+
+  if (errors.title || errors.summary) {
+    setRoadmapState({ errors });
+    (errors.title ? title : summary).focus();
+    return;
+  }
+
+  const { items, editingIndex } = state.roadmap;
+  const nextItems = editingIndex === null
+    ? [...items, newItem]                                              // 추가: 맨 끝에 붙인다
+    : items.map((item, i) => (i === editingIndex ? newItem : item));   // 수정: 그 자리만 바꾼다
+
+  roadmapForm.classList.remove('is-open');
+  roadmapForm.reset();
+  state.roadmap.editingIndex = null;
+  updateRoadmapItems(nextItems);
+});
+
+// 입력을 시작하면 그 칸의 에러 문구를 지운다
+roadmapForm.addEventListener('input', ({ target }) => {
+  if (!(target.name in state.roadmap.errors)) return;
+  if (!state.roadmap.errors[target.name]) return;
+  setRoadmapState({ errors: { ...state.roadmap.errors, [target.name]: '' } });
+});
+
+// 내보내기 상자 열기 / 닫기
+roadmapExportToggle.addEventListener('click', () => {
+  const isOpen = roadmapExport.classList.toggle('is-open');
+  roadmapExportToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+roadmapCopy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(createExportCode());
+    setRoadmapState({ copyResult: '복사했습니다. js/data.js에 붙여 넣으세요.' });
+  } catch (error) {
+    setRoadmapState({ copyResult: '자동 복사가 막혀 있습니다. 위 코드를 직접 선택해 복사해 주세요.' });
+  }
+});
+
+// 이 브라우저에서 고친 내용을 버리고 data.js 의 내용으로 돌아간다
+roadmapReset.addEventListener('click', () => {
+  clearSavedRoadmap();
+  roadmapForm.classList.remove('is-open');
+  roadmapForm.reset();
+  setRoadmapState({
+    items: ROADMAP_ITEMS.map(toRoadmapItem),
+    isCustom: false,
+    editingIndex: null,
+    errors: { title: '', summary: '' },
+    copyResult: '',
+  });
+});
 
 /* ==========================================================
    9. Contact 폼 유효성 검사
@@ -596,5 +865,5 @@ handleScroll();
 startTyping();
 renderStats();
 renderJourney();
-renderRoadmap();
+initRoadmap();
 fetchRepos();

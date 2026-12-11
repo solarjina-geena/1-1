@@ -133,6 +133,63 @@
 
         <!-- 계획 목록 (JavaScript가 채운다) -->
         <ol class="roadmap" id="roadmap-list"></ol>
+
+        <!-- 편집 도구: '편집 모드'를 켜야 보인다 -->
+        <div class="roadmap-tools">
+          <button type="button" class="btn btn--outline" id="roadmap-edit-toggle" aria-expanded="false" aria-controls="roadmap-editor">편집 모드</button>
+        </div>
+
+        <div class="roadmap-panel" id="roadmap-editor">
+          <p class="roadmap-note" id="roadmap-note"></p>
+
+          <div class="roadmap-tools">
+            <button type="button" class="btn btn--outline" id="roadmap-add">카드 추가</button>
+            <button type="button" class="btn btn--outline" id="roadmap-export-toggle" aria-expanded="false" aria-controls="roadmap-export">내보내기</button>
+            <button type="button" class="btn btn--outline" id="roadmap-reset">처음 상태로 되돌리기</button>
+          </div>
+
+          <form class="form roadmap-panel" id="roadmap-form" novalidate>
+            <h3 class="roadmap-form__title" id="roadmap-form-title">카드 추가</h3>
+
+            <div class="form__group">
+              <label class="form__label" for="roadmap-title">제목</label>
+              <input class="form__input" type="text" id="roadmap-title" name="title" aria-describedby="roadmap-title-error">
+              <p class="form__error" id="roadmap-title-error"></p>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="roadmap-summary">설명</label>
+              <textarea class="form__input form__textarea" id="roadmap-summary" name="summary" rows="5" aria-describedby="roadmap-summary-error"></textarea>
+              <p class="form__error" id="roadmap-summary-error"></p>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="roadmap-tags">태그 (쉼표로 구분, 선택)</label>
+              <input class="form__input" type="text" id="roadmap-tags" name="tags" placeholder="설비 조건, 점검 기록">
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="roadmap-status">상태</label>
+              <select class="form__input" id="roadmap-status" name="status">
+                <option value="계획">계획</option>
+                <option value="진행 중">진행 중</option>
+                <option value="완료">완료</option>
+              </select>
+            </div>
+
+            <div class="roadmap-tools">
+              <button type="submit" class="btn btn--primary" id="roadmap-submit">추가</button>
+              <button type="button" class="btn btn--outline" id="roadmap-cancel">취소</button>
+            </div>
+          </form>
+
+          <div class="roadmap-panel" id="roadmap-export">
+            <p class="roadmap-note">아래 코드를 복사한 뒤, js/data.js에서 "const ROADMAP_ITEMS = [" 부터 "];" 까지를 통째로 지우고 그 자리에 붙여 넣으세요.</p>
+            <pre class="roadmap-export__code"><code id="roadmap-export-code"></code></pre>
+            <button type="button" class="btn btn--primary" id="roadmap-copy">코드 복사</button>
+            <p class="form__result" id="roadmap-copy-result" role="status"></p>
+          </div>
+        </div>
       </div>
     </section>
 
