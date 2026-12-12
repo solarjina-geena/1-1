@@ -418,7 +418,8 @@ projectsStatus.addEventListener('click', (event) => {
    ========================================================== */
 
 // 미션 1개 → 카드 HTML 1개
-const createJourneyCardHTML = ({ code, period, title, summary, tags, url }) => `
+// flow(작업 흐름)는 "가 → 나 → 다" 그림으로, image 가 있으면 결과물 사진도 함께 보여 준다.
+const createJourneyCardHTML = ({ code, period, title, summary, tags, flow = [], result = '', image = '', imageAlt = '', url }) => `
   <article class="card">
     <div class="card__head">
       <span class="card__code">${escapeHTML(code)}</span>
@@ -426,7 +427,12 @@ const createJourneyCardHTML = ({ code, period, title, summary, tags, url }) => `
       ${url ? '' : '<span class="card__private">비공개 저장소</span>'}
     </div>
     <h4 class="card__title">${escapeHTML(title)}</h4>
+    ${image ? `<img class="card__image" src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" loading="lazy">` : ''}
+    <ol class="flow" aria-label="작업 흐름">
+      ${flow.map((step) => `<li class="flow__step">${escapeHTML(step)}</li>`).join('')}
+    </ol>
     <p class="card__desc">${escapeHTML(summary)}</p>
+    ${result ? `<p class="card__result"><span class="card__result-label">결과물</span>${escapeHTML(result)}</p>` : ''}
     <ul class="card__tags">
       ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
     </ul>

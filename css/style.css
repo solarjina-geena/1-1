@@ -552,7 +552,7 @@ button {
 
 .journey-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: var(--space-lg);
 }
 
@@ -580,6 +580,64 @@ button {
   padding: 0.1rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
+}
+
+/* 작업 흐름: "가 → 나 → 다" 모양 */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm);
+  border-radius: 8px;
+  background-color: var(--color-bg-alt);
+  list-style: none;
+}
+
+.flow__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* 두 번째 단계부터 앞에 화살표를 붙인다 */
+.flow__step + .flow__step::before {
+  content: "→";
+  color: var(--color-primary);
+}
+
+/* 마지막 단계(결과)는 색으로 강조한다 */
+.flow__step:last-child {
+  color: var(--color-primary);
+}
+
+/* 결과물 이미지 */
+.card__image {
+  width: 100%;
+  height: auto;            /* 가로로 긴 그림은 전체가 보이고 */
+  max-height: 200px;       /* 세로로 긴 그림은 위쪽 200px만 보인다 */
+  margin-top: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.card__result {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.card__result-label {
+  margin-right: var(--space-sm);
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  color: var(--color-primary);
 }
 
 .card__tags {

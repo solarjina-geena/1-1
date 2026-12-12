@@ -17,6 +17,11 @@ const JOURNEY_STAGES = [
 // 미션 목록
 //   stage   : 위 단계의 id
 //   code    : 미션 번호
+//   summary : 저장소 README를 바탕으로 쓴 한 줄 요약. Projects 카드의 설명으로도 쓰인다.
+//   flow    : 작업 흐름. 카드에 "가 → 나 → 다" 모양의 그림으로 그려진다.
+//   result  : 최종 결과물 한 줄
+//   image   : (선택) 결과물 이미지 경로. 없으면 이 줄과 imageAlt 줄을 빼면 된다.
+//   imageAlt: (선택) 이미지를 글로 설명한 문장
 //   url     : 공개 저장소 주소. 비공개 저장소는 빈 문자열('')로 둔다.
 const JOURNEY_ITEMS = [
   {
@@ -24,8 +29,10 @@ const JOURNEY_ITEMS = [
     code: 'B1-0',
     period: '2026.07',
     title: 'AI 3종 비교와 5WHY 프롬프트',
-    summary: '공정감사 지적사항을 5WHY로 분석하기 위한 프롬프트를 세 가지 AI에 똑같이 넣어 비교했습니다. 채점 기준을 먼저 세우고 직접 점수를 매겨 하나를 골랐습니다.',
+    summary: '같은 5WHY 분석 프롬프트를 세 가지 AI에 넣어 기준별로 채점하고 하나를 골랐습니다.',
     tags: ['프롬프트', 'AI 비교', '5WHY'],
+    flow: ['같은 프롬프트', 'AI 3종에 입력', '기준별 채점', '1종 선정'],
+    result: 'AI 비교표와 5WHY 분석용 프롬프트',
     url: 'https://github.com/solarjina-geena/B1-0',
   },
   {
@@ -33,8 +40,10 @@ const JOURNEY_ITEMS = [
     code: 'B1-1',
     period: '2026.07',
     title: '회의록 요약 AI 비교',
-    summary: '같은 회의록을 세 가지 AI에 요약시키고, 정확성과 형식 준수 여부를 기준으로 결과를 비교했습니다.',
+    summary: '같은 회의록을 세 가지 AI에 요약시켜 정확성과 형식 준수를 비교했습니다.',
     tags: ['프롬프트', '요약', 'AI 비교'],
+    flow: ['회의록 원문', 'AI 3종 요약', '정확성·형식 비교'],
+    result: '요약 결과 비교와 요약용 프롬프트',
     url: '',
   },
   {
@@ -42,8 +51,10 @@ const JOURNEY_ITEMS = [
     code: 'B1-2',
     period: '2026.07',
     title: '생성형 AI로 광고 영상 만들기',
-    summary: '브랜드를 기획하고 씬별 스토리보드를 쓴 뒤, 이미지·영상·오디오 생성 도구를 조합해 광고 영상을 제작했습니다.',
+    summary: '브랜드 기획부터 스토리보드, 이미지·영상·음성 생성까지 AI 도구를 조합해 광고 영상을 만들었습니다.',
     tags: ['이미지 생성', '영상 생성', 'TTS', '스토리보드'],
+    flow: ['브랜드 기획', '스토리보드', '이미지·영상·음성 생성', '편집'],
+    result: '광고 영상 1편',
     url: '',
   },
   {
@@ -51,8 +62,10 @@ const JOURNEY_ITEMS = [
     code: 'B1-3',
     period: '2026.07',
     title: '업무 자동화: Make와 Zapier 비교',
-    summary: '설문 제출 → 심각도 분기 → 메신저 알림 → 시트 기록으로 이어지는 흐름을 두 도구로 각각 구현해 비교하고, 불량 관리 자동화 흐름을 설계했습니다.',
+    summary: '설문 제출부터 알림과 기록까지 이어지는 불량 관리 자동화를 Make와 Zapier로 각각 만들어 비교했습니다.',
     tags: ['Make', 'Zapier', 'Google Forms', '자동화'],
+    flow: ['설문 제출', '심각도 분기', '메신저 알림', '시트 기록'],
+    result: 'Make·Zapier 워크플로와 비교표',
     url: '',
   },
   {
@@ -60,8 +73,10 @@ const JOURNEY_ITEMS = [
     code: 'A1-1',
     period: '2026.08',
     title: '프롬프트 관리 프로그램',
-    summary: '자주 쓰는 프롬프트를 저장하고 카테고리 조회, 검색, 즐겨찾기를 할 수 있는 콘솔 프로그램입니다. 리스트·딕셔너리·함수로 구조를 잡았습니다.',
+    summary: '자주 쓰는 프롬프트를 저장하고 분류·검색·즐겨찾기 하는 콘솔 프로그램을 만들었습니다.',
     tags: ['Python', '콘솔 프로그램'],
+    flow: ['프롬프트 입력', '저장·분류', '검색·즐겨찾기'],
+    result: '콘솔에서 동작하는 프롬프트 관리 프로그램',
     url: '',
   },
   {
@@ -69,8 +84,10 @@ const JOURNEY_ITEMS = [
     code: 'A1-2',
     period: '2026.08',
     title: '국내 여행 추천 CLI',
-    summary: '여행 날짜와 계절을 반영해 AI가 검색 키워드를 만들고, 지도 API로 실제 장소를 찾은 뒤 추천 문장을 생성해 파일로 저장합니다.',
+    summary: '날짜와 계절에 맞춰 AI와 지도 API로 국내 여행지를 추천하는 터미널 프로그램을 만들었습니다.',
     tags: ['Python', 'Gemini API', 'Kakao Local API'],
+    flow: ['여행 날짜 입력', 'AI 키워드 생성', '지도 API 장소 검색', '추천문 생성·저장'],
+    result: '터미널 여행 추천 프로그램과 저장된 추천 파일',
     url: '',
   },
   {
@@ -78,8 +95,12 @@ const JOURNEY_ITEMS = [
     code: 'A2-1',
     period: '2026.08',
     title: '브랜드 아이덴티티 생성기 (팀)',
-    summary: '브랜드 브리프 하나를 넣으면 브랜드명, 슬로건, 스토리, 컬러 팔레트, 로고 시안을 순서대로 만들어 주는 팀 프로젝트입니다.',
+    summary: '브리프 하나로 브랜드명, 슬로건, 스토리, 컬러 팔레트, 로고 시안을 만들어 주는 팀 프로젝트입니다.',
     tags: ['Python', 'OpenAI API', '팀 프로젝트'],
+    flow: ['브랜드 브리프', '이름·슬로건', '스토리', '컬러 팔레트', '로고 시안'],
+    result: '브랜드 문서, 컬러 팔레트 이미지, 로고 시안',
+    image: 'images/journey/a2-1-palette.png',
+    imageAlt: '프로그램이 만들어 낸 브랜드 컬러 팔레트: 살구 오렌지, 민트 그린, 크림 베이지, 라이트 코랄 네 가지 색',
     url: 'https://github.com/solarjina-geena/A2-1--',
   },
   {
@@ -87,8 +108,10 @@ const JOURNEY_ITEMS = [
     code: 'A1-3',
     period: '2026.09',
     title: 'PosiDash: 위치도 품질 데이터 대시보드',
-    summary: '검사 데이터를 넣으면 위치도를 계산해 정상·경고·불량을 판정하고, 편차 방향을 그림으로 보여 주며, 이력을 시트에 저장하고 조회합니다.',
+    summary: '검사 데이터로 위치도를 계산해 정상·경고·불량을 판정하고 이력을 관리하는 웹 대시보드입니다.',
     tags: ['HTML/CSS/JS', 'Python', 'Google Sheets'],
+    flow: ['검사 데이터 입력', '위치도 계산', '정상·경고·불량 판정', '시각화·이력 저장'],
+    result: '웹 대시보드 PosiDash',
     url: '',
   },
   {
@@ -96,8 +119,10 @@ const JOURNEY_ITEMS = [
     code: 'M1-1',
     period: '2026.10',
     title: '자동차 시장·제동기술 동향 분석',
-    summary: '공개 통계를 수집해 생산·내수·수출 시계열을 이동평균과 변동성으로 분석하고, 사실·원인·조치로 나눠 해석한 탐색형 대시보드를 만들었습니다.',
+    summary: '공개 통계로 자동차 생산·내수·수출 흐름을 분석하고 대시보드로 정리했습니다.',
     tags: ['Python', 'Streamlit', '공공데이터 API'],
+    flow: ['공개 통계 수집', '이동평균·변동성 분석', '사실·원인·조치 해석', '대시보드'],
+    result: '탐색형 분석 대시보드',
     url: '',
   },
   {
@@ -105,8 +130,10 @@ const JOURNEY_ITEMS = [
     code: 'M1-2',
     period: '2026.10',
     title: '제조 품질 AI Agent',
-    summary: '생산·품질 시계열 데이터를 DB에 저장하고, 요약된 데이터에 근거해 답하는 AI 채팅과 대시보드를 만들어 배포했습니다. 공개 환경에는 비식별 데모 데이터를 사용했습니다.',
+    summary: '생산·품질 데이터를 DB에 쌓고, 그 데이터에 근거해 답하는 AI 채팅과 대시보드를 배포했습니다.',
     tags: ['FastAPI', 'Firestore', 'Render', 'Vercel'],
+    flow: ['생산·품질 데이터', 'DB 저장', '요약 생성', 'AI 채팅 답변'],
+    result: '배포된 웹 대시보드와 AI 채팅',
     url: '',
   },
   {
@@ -114,8 +141,10 @@ const JOURNEY_ITEMS = [
     code: 'M1-3',
     period: '2026.11 – 12',
     title: '수기 작업일보 AI 판독 → DB → LOT 추적',
-    summary: '종이 작업일보 사진을 AI가 읽어 구조화하고, 사람이 확인한 뒤 DB에 쌓아 공정 흐름과 LOT 이력을 추적하는 대시보드입니다. 과정의 Final Project입니다.',
+    summary: '종이 작업일보 사진을 AI로 읽어 DB에 쌓고 LOT 이력을 추적하는 Final Project입니다.',
     tags: ['Supabase', 'AI 판독', '대시보드', 'Final Project'],
+    flow: ['작업일보 사진', 'AI 판독', '사람 확인', 'DB 적재', 'LOT 추적'],
+    result: 'LOT 추적 대시보드와 AI 대화창',
     url: '',
   },
   {
@@ -123,8 +152,10 @@ const JOURNEY_ITEMS = [
     code: 'E1-1',
     period: '2026.11',
     title: '개발자 작업실 구축',
-    summary: '터미널, 파일 권한, Docker 이미지·컨테이너·포트·볼륨, Git과 GitHub를 직접 실행하고, 다른 사람이 따라 할 수 있도록 명령과 결과를 기록했습니다.',
+    summary: '터미널, Docker, Git을 직접 실행하고 다른 사람이 따라 할 수 있게 기록했습니다.',
     tags: ['터미널', 'Docker', 'Git'],
+    flow: ['터미널 명령', '권한 설정', 'Docker 실행', 'Git 연동'],
+    result: '따라 할 수 있는 실행 기록 문서',
     url: 'https://github.com/solarjina-geena/E1-1',
   },
   {
@@ -132,8 +163,12 @@ const JOURNEY_ITEMS = [
     code: 'E1-2',
     period: '2026.11',
     title: '무궁이·태범이 퀴즈 게임',
-    summary: '백두산호랑이 남매를 주제로 한 터미널 퀴즈 게임입니다. 클래스로 구조를 나누고, 퀴즈와 최고 점수를 파일에 저장해 다시 실행해도 유지됩니다.',
+    summary: '백두산호랑이 남매를 주제로, 점수가 저장되는 터미널 퀴즈 게임을 만들었습니다.',
     tags: ['Python', '클래스', 'JSON'],
+    flow: ['퀴즈 출제', '입력 검증', '점수 계산', '파일 저장'],
+    result: '터미널 퀴즈 게임',
+    image: 'images/journey/e1-2-play.png',
+    imageAlt: '터미널에서 실행한 퀴즈 게임 화면: 다섯 문제를 풀고 5문제 중 3.5문제 정답이라는 결과가 표시됨',
     url: 'https://github.com/solarjina-geena/E1-2',
   },
   {
@@ -141,8 +176,10 @@ const JOURNEY_ITEMS = [
     code: 'E1-3',
     period: '2026.11',
     title: 'Mini NPU 시뮬레이터',
-    summary: '곱하고 더하는 MAC 연산을 반복문으로 직접 구현해 십자가와 X 패턴을 판별하고, 크기별 연산 시간을 측정했습니다.',
+    summary: 'MAC 연산을 직접 구현해 십자가와 X 패턴을 판별하고 연산 시간을 측정했습니다.',
     tags: ['Python', '행렬 연산', '성능 측정'],
+    flow: ['패턴 입력', 'MAC 연산', '십자가·X 판별', '시간 측정'],
+    result: '판별 결과와 크기별 성능 표',
     url: 'https://github.com/solarjina-geena/E1-3',
   },
   {
@@ -150,8 +187,10 @@ const JOURNEY_ITEMS = [
     code: '1-1',
     period: '2026.12',
     title: '나를 소개하는 웹페이지',
-    summary: '지금 보고 있는 이 페이지입니다. 라이브러리 없이 HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포했습니다.',
+    summary: '라이브러리 없이 HTML, CSS, JavaScript만으로 만든 이 페이지입니다.',
     tags: ['HTML', 'CSS', 'JavaScript'],
+    flow: ['HTML 구조', 'CSS 반응형', 'JavaScript 동작', 'GitHub Pages 배포'],
+    result: '이 웹페이지',
     url: 'https://github.com/solarjina-geena/1-1',
   },
 ];
