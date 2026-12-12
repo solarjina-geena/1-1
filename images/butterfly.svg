@@ -1,11 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="나비 모양 로고">
-  <!-- 위쪽 날개 -->
-  <path d="M31 31 C24 10 6 7 6 22 C6 32 20 36 31 33 Z" fill="#14b8a6"/>
-  <path d="M33 31 C40 10 58 7 58 22 C58 32 44 36 33 33 Z" fill="#14b8a6"/>
-  <!-- 아래쪽 날개 -->
-  <path d="M31 35 C20 34 10 40 14 50 C18 58 28 51 31 39 Z" fill="#fbbf24"/>
-  <path d="M33 35 C44 34 54 40 50 50 C46 58 36 51 33 39 Z" fill="#fbbf24"/>
+  <defs>
+    <!-- 모시 느낌: 가는 씨실과 날실이 성기게 엮인 무늬 -->
+    <pattern id="weave" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(4)">
+      <path d="M0 .6H2.6M0 1.9H2.6" stroke="#f6f3ea" stroke-width=".42" opacity=".55"/>
+      <path d="M.7 0V2.6M2 0V2.6" stroke="#f6f3ea" stroke-width=".34" opacity=".4"/>
+    </pattern>
+  </defs>
+
+  <!-- 날개: 둥근 초록 천 네 장. 반투명이라 겹친 곳이 더 짙게 보인다 -->
+  <g>
+    <circle cx="19.5" cy="23" r="15" fill="#1f9d73" opacity=".86"/>
+    <circle cx="44.5" cy="23" r="15" fill="#1f9d73" opacity=".86"/>
+    <circle cx="23" cy="44" r="11" fill="#0f7a5a" opacity=".82"/>
+    <circle cx="41" cy="44" r="11" fill="#0f7a5a" opacity=".82"/>
+  </g>
+
+  <!-- 날개 위에 모시 결을 덧입힌다 -->
+  <g fill="url(#weave)">
+    <circle cx="19.5" cy="23" r="15"/>
+    <circle cx="44.5" cy="23" r="15"/>
+    <circle cx="23" cy="44" r="11"/>
+    <circle cx="41" cy="44" r="11"/>
+  </g>
+
+  <!-- 천 가장자리의 가는 올 -->
+  <g fill="none" stroke="#0b5f47" stroke-width=".7" opacity=".55">
+    <circle cx="19.5" cy="23" r="15"/>
+    <circle cx="44.5" cy="23" r="15"/>
+    <circle cx="23" cy="44" r="11"/>
+    <circle cx="41" cy="44" r="11"/>
+  </g>
+
   <!-- 몸통과 더듬이 -->
-  <rect x="30.5" y="24" width="3" height="23" rx="1.5" fill="#0f766e"/>
-  <path d="M32 25 C30 18 27 15 23 14 M32 25 C34 18 37 15 41 14" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 밝은 테두리를 한 겹 깔아 어두운 배경에서도 보이게 한다 -->
+  <path d="M32 21 C30.5 14 27.5 11 24 10 M32 21 C33.5 14 36.5 11 40 10" fill="none" stroke="#f6f3ea" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+  <rect x="30.1" y="19.5" width="3.8" height="31" rx="1.9" fill="#f6f3ea" opacity=".7"/>
+  <rect x="30.6" y="20" width="2.8" height="30" rx="1.4" fill="#0b4f3c"/>
+  <path d="M32 21 C30.5 14 27.5 11 24 10 M32 21 C33.5 14 36.5 11 40 10" fill="none" stroke="#0b4f3c" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
