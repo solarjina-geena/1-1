@@ -97,7 +97,7 @@ AI 네이티브 과정의 미션을 4단계로 묶어 카드로 보여 줍니다
 
 ### GitHub API 연동
 
-`https://api.github.com/users/solarjina-geena/repos`를 `fetch` + `async/await`로 호출하고, 4가지 상태를 화면에 표현합니다. 포크한 저장소는 목록에서 제외합니다.
+`https://api.github.com/users/solarjina-geena/repos`를 `fetch` + `async/await`로 호출하고, 4가지 상태를 화면에 표현합니다. 포크한 저장소와 `HIDDEN_REPOS`에 적어 둔 저장소(연습용 등)는 목록에서 제외합니다. GitHub에 설명이 비어 있는 저장소는 학습 여정 데이터에서 같은 미션의 설명을 가져와 보여 줍니다.
 
 | 상태 | 화면 |
 | --- | --- |

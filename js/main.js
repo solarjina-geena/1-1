@@ -11,6 +11,9 @@
 const GITHUB_USERNAME = 'solarjina-geena';
 const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 
+// Projects 섹션에 보여 주지 않을 저장소 이름 (연습용, 빈 저장소 등)
+const HIDDEN_REPOS = ['test20260712', 'ia-codyssey'];
+
 // Formspree 폼 ID. https://formspree.io 에서 폼을 만들면 나오는 주소
 // https://formspree.io/f/abcdwxyz 의 마지막 부분(abcdwxyz)을 넣는다.
 // 비워 두면 실제 전송 없이 성공 메시지만 보여 준다. (데모 모드)
@@ -268,11 +271,17 @@ const escapeHTML = (value) => String(value)
 
 const formatDate = (isoString) => new Date(isoString).toLocaleDateString('ko-KR');
 
+// GitHub에 설명(About)이 비어 있는 저장소는 학습 여정 데이터에서 같은 미션의 설명을 빌려 온다
+const getJourneySummary = (repoName) => {
+  const match = JOURNEY_ITEMS.find(({ code }) => code === repoName);
+  return match ? match.summary : '';
+};
+
 // 저장소 1개 → 카드 HTML 1개
 const createCardHTML = ({ name, description, html_url: url, language, stargazers_count: stars, forks_count: forks, updated_at: updatedAt }) => `
   <article class="card">
     <h3 class="card__title">${escapeHTML(name)}</h3>
-    <p class="card__desc">${escapeHTML(description || '설명이 없습니다.')}</p>
+    <p class="card__desc">${escapeHTML(description || getJourneySummary(name) || '설명이 없습니다.')}</p>
     <div class="card__meta">
       <span class="card__lang">${escapeHTML(language || NO_LANGUAGE)}</span>
       <span>★ ${stars}</span>
@@ -372,7 +381,8 @@ const fetchRepos = async () => {
     }
 
     const data = await response.json();
-    const repos = data.filter(({ fork }) => !fork);    // 남의 저장소를 복사(fork)한 것은 제외
+    // 남의 저장소를 복사(fork)한 것과 숨기기로 한 저장소는 제외한다
+    const repos = data.filter(({ fork, name }) => !fork && !HIDDEN_REPOS.includes(name));
 
     setProjectsState({
       status: repos.length > 0 ? 'success' : 'empty',
