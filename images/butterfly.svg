@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="나비 모양 로고">
+  <!-- 위쪽 날개 -->
+  <path d="M31 31 C24 10 6 7 6 22 C6 32 20 36 31 33 Z" fill="#14b8a6"/>
+  <path d="M33 31 C40 10 58 7 58 22 C58 32 44 36 33 33 Z" fill="#14b8a6"/>
+  <!-- 아래쪽 날개 -->
+  <path d="M31 35 C20 34 10 40 14 50 C18 58 28 51 31 39 Z" fill="#fbbf24"/>
+  <path d="M33 35 C44 34 54 40 50 50 C46 58 36 51 33 39 Z" fill="#fbbf24"/>
+  <!-- 몸통과 더듬이 -->
+  <rect x="30.5" y="24" width="3" height="23" rx="1.5" fill="#0f766e"/>
+  <path d="M32 25 C30 18 27 15 23 14 M32 25 C34 18 37 15 41 14" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

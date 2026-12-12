@@ -144,8 +144,22 @@ button {
 }
 
 .nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   font-size: var(--font-size-lg);
   font-weight: 800;
+}
+
+.nav__logo-icon {
+  width: 30px;
+  height: 30px;
+  transition: transform var(--transition);
+}
+
+/* 로고에 마우스를 올리면 나비가 살짝 기울어진다 */
+.nav__logo:hover .nav__logo-icon {
+  transform: rotate(-10deg) scale(1.1);
 }
 
 .nav__logo-dot {

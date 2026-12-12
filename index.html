@@ -6,6 +6,9 @@
   <meta name="description" content="지나뷔(Geenavee)의 포트폴리오 - 순수 HTML, CSS, JavaScript로 만든 자기소개 웹페이지">
   <title>지나뷔 (Geenavee) | Portfolio</title>
 
+  <!-- 브라우저 탭에 보이는 아이콘 -->
+  <link rel="icon" type="image/svg+xml" href="images/butterfly.svg">
+
   <!-- 외부 스타일시트 연결 -->
   <link rel="stylesheet" href="css/style.css">
   <!-- defer: HTML을 다 읽은 뒤에 스크립트를 실행한다 -->
@@ -17,7 +20,10 @@
   <!-- ===== Header: 로고 + 네비게이션 ===== -->
   <header class="header" id="header">
     <nav class="nav container" aria-label="주요 메뉴">
-      <a href="#hero" class="nav__logo">Geenavee<span class="nav__logo-dot">.</span></a>
+      <a href="#hero" class="nav__logo">
+        <img class="nav__logo-icon" src="images/butterfly.svg" alt="나비 모양 로고" width="30" height="30">
+        <span>Geenavee<span class="nav__logo-dot">.</span></span>
+      </a>
 
       <ul class="nav__menu" id="nav-menu">
         <li><a href="#about" class="nav__link">About</a></li>
