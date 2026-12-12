@@ -411,6 +411,8 @@ button {
 
 .about__image {
   width: 180px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }

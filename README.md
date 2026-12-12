@@ -45,7 +45,7 @@ React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리는 사용하�
 │   ├── data.js         학습 여정 데이터 (미션 목록)
 │   └── main.js         동작 (이벤트, 상태, 렌더링, API)
 ├── images/
-│   ├── profile.svg     프로필 이미지
+│   ├── profile.jpg     프로필 사진
 │   └── screenshots/    README용 스크린샷
 ├── docs/
 │   ├── 코드-설명서.md
