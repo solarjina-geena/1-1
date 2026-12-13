@@ -273,7 +273,7 @@ const formatDate = (isoString) => new Date(isoString).toLocaleDateString('ko-KR'
 
 // GitHub에 설명(About)이 비어 있는 저장소는 학습 여정 데이터에서 같은 미션의 설명을 빌려 온다
 const getJourneySummary = (repoName) => {
-  const match = JOURNEY_ITEMS.find(({ code }) => code === repoName);
+  const match = JOURNEY_ITEMS.find(({ code, url }) => code === repoName || url.endsWith(`/${repoName}`));
   return match ? match.summary : '';
 };
 
@@ -381,8 +381,8 @@ const fetchRepos = async () => {
     }
 
     const data = await response.json();
-    // 남의 저장소를 복사(fork)한 것과 숨기기로 한 저장소는 제외한다
-    const repos = data.filter(({ fork, name }) => !fork && !HIDDEN_REPOS.includes(name));
+    // 숨기기로 한 저장소만 제외한다 (포크한 저장소도 과정에서 작업한 것이라 함께 보여 준다)
+    const repos = data.filter(({ name }) => !HIDDEN_REPOS.includes(name));
 
     setProjectsState({
       status: repos.length > 0 ? 'success' : 'empty',
