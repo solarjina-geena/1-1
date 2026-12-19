@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="LOT 추적 대시보드 예시 도식">
+  <!-- 실제 화면이 아니라 구성을 설명하려고 그린 도식입니다 (숫자와 LOT 이름은 모두 지어낸 예시) -->
+  <rect width="560" height="360" rx="14" fill="#f6f3ea"/>
+  <rect x="16" y="16" width="528" height="34" rx="8" fill="#0f766e"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">LOT 추적 대시보드</text>
+  <text x="530" y="38" font-family="sans-serif" font-size="11" fill="#d7f2ec" text-anchor="end">예시 도식 · 실제 데이터 아님</text>
+
+  <!-- 공정 흐름 -->
+  <rect x="16" y="62" width="340" height="170" rx="10" fill="#ffffff" stroke="#ddd6cb"/>
+  <text x="30" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2933">공정 흐름 (사출 → 최종검사)</text>
+  <path d="M46 150H326" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="sans-serif" font-size="10" fill="#1f2933" text-anchor="middle">
+    <circle cx="46" cy="150" r="9" fill="#1f9d73"/><text x="46" y="176">사출</text>
+    <circle cx="116" cy="150" r="9" fill="#1f9d73"/><text x="116" y="176">스티칭</text>
+    <circle cx="186" cy="150" r="9" fill="#1f9d73"/><text x="186" y="176">권선</text>
+    <circle cx="256" cy="150" r="9" fill="#1f9d73"/><text x="256" y="176">압입</text>
+    <circle cx="326" cy="150" r="9" fill="#0b5f47"/><text x="326" y="176">최종검사</text>
+  </g>
+  <g stroke="#9bbfb2" stroke-width="2" stroke-linecap="round">
+    <path d="M81 150L66 116M151 150L136 116M221 150L206 116M291 150L276 116"/>
+  </g>
+  <g font-family="sans-serif" font-size="9" fill="#5b6672" text-anchor="middle">
+    <text x="64" y="110">자재 LOT</text><text x="134" y="110">자재 LOT</text><text x="204" y="110">자재 LOT</text><text x="274" y="110">자재 LOT</text>
+  </g>
+  <rect x="30" y="194" width="312" height="26" rx="6" fill="#eef6f2"/>
+  <text x="40" y="211" font-family="sans-serif" font-size="10" fill="#0b5f47">LOT A-0912 : 사출부터 최종검사까지 연결 확인</text>
+
+  <!-- AI 대화창 -->
+  <rect x="368" y="62" width="176" height="170" rx="10" fill="#ffffff" stroke="#ddd6cb"/>
+  <text x="382" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2933">AI 대화창</text>
+  <rect x="412" y="96" width="120" height="30" rx="10" fill="#0f766e"/>
+  <text x="472" y="115" font-family="sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">이 LOT 어디로 갔어?</text>
+  <rect x="380" y="136" width="140" height="48" rx="10" fill="#f1ede6"/>
+  <text x="390" y="154" font-family="sans-serif" font-size="10" fill="#1f2933">DB를 조회했습니다.</text>
+  <text x="390" y="170" font-family="sans-serif" font-size="10" fill="#1f2933">압입 → 최종검사 완료</text>
+  <rect x="380" y="196" width="152" height="24" rx="12" fill="#ffffff" stroke="#ddd6cb"/>
+  <text x="392" y="212" font-family="sans-serif" font-size="10" fill="#9aa7b4">질문을 입력하세요</text>
+
+  <!-- 일자별 막대 -->
+  <rect x="16" y="244" width="528" height="100" rx="10" fill="#ffffff" stroke="#ddd6cb"/>
+  <text x="30" y="266" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2933">일자별 생산 · 불량</text>
+  <g fill="#1f9d73">
+    <rect x="40" y="298" width="22" height="34"/><rect x="82" y="286" width="22" height="46"/><rect x="124" y="292" width="22" height="40"/>
+    <rect x="166" y="280" width="22" height="52"/><rect x="208" y="290" width="22" height="42"/><rect x="250" y="284" width="22" height="48"/>
+    <rect x="292" y="296" width="22" height="36"/><rect x="334" y="282" width="22" height="50"/><rect x="376" y="288" width="22" height="44"/>
+    <rect x="418" y="278" width="22" height="54"/><rect x="460" y="294" width="22" height="38"/><rect x="502" y="286" width="22" height="46"/>
+  </g>
+  <g fill="#c0392b" opacity=".8">
+    <rect x="40" y="326" width="22" height="6"/><rect x="82" y="328" width="22" height="4"/><rect x="124" y="324" width="22" height="8"/>
+    <rect x="166" y="328" width="22" height="4"/><rect x="208" y="327" width="22" height="5"/><rect x="250" y="329" width="22" height="3"/>
+    <rect x="292" y="325" width="22" height="7"/><rect x="334" y="328" width="22" height="4"/><rect x="376" y="327" width="22" height="5"/>
+    <rect x="418" y="329" width="22" height="3"/><rect x="460" y="326" width="22" height="6"/><rect x="502" y="328" width="22" height="4"/>
+  </g>
+</svg>

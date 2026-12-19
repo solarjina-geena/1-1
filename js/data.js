@@ -240,3 +240,59 @@ const ROADMAP_ITEMS = [
     tags: ['불량 이미지', 'LOT·원인·조치', '비전 검사 기반', '8D 분석', 'AI Agent'],
   },
 ];
+
+
+/* ----------------------------------------------------------
+   대표 프로젝트 (Projects 섹션 맨 위의 큰 카드)
+   - 내용을 바꾸려면 아래 값만 고치면 됩니다.
+   - liveUrl 을 채우면 "서비스 보기" 버튼이 생깁니다. (비워 두면 버튼 없음)
+   - 회사 이름, 제품 모델명, 사람 이름은 적지 않습니다.
+   ---------------------------------------------------------- */
+const FEATURED_PROJECT = {
+  label: '대표 프로젝트',
+  status: '시범 운영 중',
+  title: '수기 작업일보 AI 판독 · LOT 추적 대시보드',
+  subtitle: 'Handwritten Work Log → AI OCR → LOT Traceability',
+  description: '종이에 손으로 적던 작업일보를 사진으로 찍어 AI가 읽고, 사람이 확인한 값만 DB에 쌓아 사출부터 최종검사까지 LOT 이력을 한 화면에서 따라가는 서비스입니다.',
+  role: 'AI 네이티브 과정 Final Project (팀 프로젝트) · 총괄, 도메인 설계, 대시보드, AI 대화창, 배포 담당',
+  highlights: [
+    '작업일보 사진·PDF를 AI가 읽어 수량·불량·자재 LOT을 표로 정리',
+    'AI가 읽은 값은 사람이 확인하고 고친 뒤에만 저장',
+    '사출 → 스티칭 → 권선 → 압입 → 최종검사를 LOT으로 연결',
+    '"이 LOT 어디로 갔어?"를 대화창에 물으면 DB를 조회해 답변',
+  ],
+  tags: ['Claude API', 'Python', 'FastAPI', 'Supabase', 'PostgreSQL', 'HTML · JS', 'Render'],
+  image: 'images/featured/lot-dashboard.svg',
+  imageAlt: 'LOT 추적 대시보드 예시 도식 - 공정 흐름 그래프, AI 대화창, 일자별 생산·불량 막대',
+  imageCaption: '구성을 설명하려고 그린 예시 도식입니다. 실제 화면과 데이터가 아닙니다.',
+  liveUrl: '',
+  liveNote: '실제 서비스는 회사 데이터를 다루기 때문에 로그인한 사용자만 볼 수 있습니다.',
+  features: [
+    { title: 'AI 판독', description: '손글씨 작업일보 사진·PDF에서 공정별 필수 항목을 읽어 구조화' },
+    { title: '사람 확인', description: '판독값을 원본과 나란히 보고 고친 뒤 승인, 고친 칸은 따로 기록' },
+    { title: '중복 방지', description: '같은 일보를 두 번 저장하지 못하게 막고 최근 저장 목록 표시' },
+    { title: 'LOT 사슬', description: '투입 자재 LOT 날짜 규칙으로 공정 사이를 연결, 못 읽은 것은 미연결로 표시' },
+    { title: '공정 흐름 그래프', description: '사출부터 최종검사까지 LOT이 지나간 길을 한 그림으로 표시' },
+    { title: '품질 화면', description: '공정별 불량 유형, 리워크, 재검사, 초품 위치도 기록' },
+    { title: 'AI 대화창', description: 'AI가 DB 조회 도구를 골라 답하고, 숫자는 조회 결과만 사용' },
+    { title: '권한 관리', description: '로그인 후 조회, 입력·수정·삭제는 관리자만 가능' },
+    { title: '이력 보존', description: '지우지 않고 무효 처리하며 누가 왜 바꿨는지 남김' },
+    { title: '개인정보 보호', description: '작업자 이름은 가운데 글자를 가린 표시명만 저장' },
+  ],
+  architecture: [
+    '종이 작업일보 (사진 · PDF)',
+    'AI 판독 (Claude 멀티모달)',
+    '사람 확인 · 고치기 · 승인',
+    'Supabase PostgreSQL 적재 (50개 표)',
+    'LOT 연결 규칙 적용 (후보 → 확정)',
+    'FastAPI 서버 (조회 · 저장 API)',
+    '대시보드 · 표 화면 · 관리 화면',
+    'AI 대화창 (DB 조회 에이전트)',
+  ],
+  results: [
+    { value: '51 / 76', label: '사출부터 최종검사까지 끝까지 이어진 LOT' },
+    { value: '95.6%', label: '10월 AI 판독값 중 사람이 고치지 않은 칸 (3,183칸 중 141칸 수정)' },
+    { value: '약 13초', label: '작업일보 한 쪽 판독 시간' },
+  ],
+  principles: ['추정하지 않는다', '그래프는 DB 결과만', '지우지 않고 무효 처리'],
+};

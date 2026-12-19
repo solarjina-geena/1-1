@@ -477,6 +477,68 @@ const renderJourney = () => {
 };
 
 // Hero의 숫자도 데이터에서 계산해 넣는다 (미션을 추가하면 자동으로 바뀐다)
+// ---------- 8-2b. 대표 프로젝트 (data.js 의 FEATURED_PROJECT → 큰 카드 1장) ----------
+const featuredProject = document.querySelector('#featured-project');
+
+const createFeaturedHTML = ({
+  label, status, title, subtitle, description, role, highlights, tags,
+  image, imageAlt, imageCaption, liveUrl, liveNote,
+  features, architecture, results, principles,
+}) => `
+  <div class="featured__top">
+    <figure class="featured__media">
+      <img class="featured__image" src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" width="560" height="360" loading="lazy">
+      <figcaption class="featured__caption">${escapeHTML(imageCaption)}</figcaption>
+    </figure>
+    <div class="featured__body">
+      <p class="featured__label">${escapeHTML(label)} · ${escapeHTML(status)}</p>
+      <h4 class="featured__title">${escapeHTML(title)}</h4>
+      <p class="featured__subtitle">${escapeHTML(subtitle)}</p>
+      <p class="featured__description">${escapeHTML(description)}</p>
+      <ul class="featured__highlights">
+        ${highlights.map((line) => `<li>${escapeHTML(line)}</li>`).join('')}
+      </ul>
+      <ul class="card__tags">
+        ${tags.map((tag) => `<li class="card__tag">${escapeHTML(tag)}</li>`).join('')}
+      </ul>
+      <p class="featured__role">${escapeHTML(role)}</p>
+      ${liveUrl
+        ? `<a class="btn btn--primary" href="${escapeHTML(liveUrl)}" target="_blank" rel="noopener noreferrer">서비스 보기 ↗</a>`
+        : `<p class="featured__note">${escapeHTML(liveNote)}</p>`}
+    </div>
+  </div>
+  <ul class="featured__results">
+    ${results.map(({ value, label: resultLabel }) => `
+      <li class="featured__result">
+        <strong class="featured__result-value">${escapeHTML(value)}</strong>
+        <span class="featured__result-label">${escapeHTML(resultLabel)}</span>
+      </li>`).join('')}
+  </ul>
+  <details class="featured__details">
+    <summary class="featured__summary">자세히 보기 (핵심 기능 · 구성 흐름)</summary>
+    <h5 class="featured__heading">핵심 기능</h5>
+    <ul class="featured__features">
+      ${features.map(({ title: featureTitle, description: featureText }) => `
+        <li class="featured__feature">
+          <strong>${escapeHTML(featureTitle)}</strong>
+          <span>${escapeHTML(featureText)}</span>
+        </li>`).join('')}
+    </ul>
+    <h5 class="featured__heading">구성 흐름</h5>
+    <ol class="featured__steps">
+      ${architecture.map((step) => `<li class="featured__step">${escapeHTML(step)}</li>`).join('')}
+    </ol>
+    <h5 class="featured__heading">만들면서 지킨 원칙</h5>
+    <ul class="card__tags">
+      ${principles.map((item) => `<li class="card__tag">${escapeHTML(item)}</li>`).join('')}
+    </ul>
+  </details>
+`;
+
+const renderFeatured = () => {
+  featuredProject.innerHTML = createFeaturedHTML(FEATURED_PROJECT);
+};
+
 const renderStats = () => {
   statMissions.textContent = JOURNEY_ITEMS.length;
   statStages.textContent = JOURNEY_STAGES.length;
@@ -880,6 +942,7 @@ initTheme();
 handleScroll();
 startTyping();
 renderStats();
+renderFeatured();
 renderJourney();
 initRoadmap();
 fetchRepos();
